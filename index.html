@@ -4026,9 +4026,12 @@ function newGameDialog(){
     <button class="btn" data-ng="quick">Quick match: teams picked for you</button>
     <button class="btn" data-ng="both">Build both teams on this device</button>
     <button class="btn" data-ng="invite">Build your team and invite an opponent</button></div>
-    <p class="meta">Got an invitation? Paste it into the box under Share and press Load code.</p>`;
+    <label for="ngCode" style="margin-top:16px">Got an invitation or a turn code? Paste it here</label>
+    <textarea id="ngCode" rows="3" placeholder="FFI.... or FF3...."></textarea>
+    <div class="btns" style="margin-top:8px"><button class="btn primary" id="ngLoad">Load code</button></div>`;
   const bb=m.querySelector('.mbtns');bb.innerHTML='';
   if(S){const c=document.createElement('button');c.className='btn';c.textContent='Cancel';c.onclick=()=>{m.hidden=true;m.querySelector('.mform').innerHTML=''};bb.appendChild(c)}
+  $('ngLoad').onclick=()=>{const v=$('ngCode').value.trim();if(!v)return;m.hidden=true;m.querySelector('.mform').innerHTML='';$('codeIn').value=v;$('loadBtn').click()};
   m.querySelectorAll('[data-ng]').forEach(b=>b.onclick=()=>{m.hidden=true;m.querySelector('.mform').innerHTML='';({quick:quickDialog,both:buildBoth,invite:buildInvite,league:openTeams})[b.dataset.ng]()});
   m.hidden=false;
 }
